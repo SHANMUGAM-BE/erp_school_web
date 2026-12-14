@@ -2,8 +2,29 @@ import { lazy, Suspense, type ReactNode } from "react";
 import { createBrowserRouter, Navigate, Outlet } from "react-router";
 import { AppShell } from "../components/AppShell";
 import { LoadingLine } from "../components/ui";
+import { createSchoolUseCases } from "../features/schools/application/use-cases/schoolUseCases";
+import { schoolApiRepository } from "../features/schools/infrastructure/repositories/schoolApiRepository";
+import { createSettingsUseCases } from "../features/settings/application/use-cases/settingsUseCases";
+import { settingsApiRepository } from "../features/settings/infrastructure/repositories/settingsApiRepository";
+import { createRolesPermissionsUseCases } from "../features/roles-permissions/application/use-cases/rolesPermissionsUseCases";
+import { roleApiRepository } from "../features/roles-permissions/infrastructure/repositories/roleApiRepository";
+import { createUserUseCases } from "../features/users/application/use-cases/userUseCases";
+import { userApiRepository } from "../features/users/infrastructure/repositories/userApiRepository";
+import { createAuditUseCases } from "../features/audit/application/use-cases/auditUseCases";
+import { auditApiRepository } from "../features/audit/infrastructure/repositories/auditApiRepository";
+import { createDashboardUseCases } from "../features/dashboard/application/use-cases/dashboardUseCases";
+import { dashboardApiRepository } from "../features/dashboard/infrastructure/repositories/dashboardApiRepository";
+import { hasPermission } from "../features/auth/domain/permissions";
+import { authSessionStorage } from "../features/auth/infrastructure/sessionStorage";
 import { ROUTES } from "../shared/constants";
-import { getSession, hasPermission } from "../shared/session";
+
+const schoolUseCases = createSchoolUseCases(schoolApiRepository);
+const settingsUseCases = createSettingsUseCases(settingsApiRepository);
+const rolesPermissionsUseCases =
+  createRolesPermissionsUseCases(roleApiRepository);
+const userUseCases = createUserUseCases(userApiRepository);
+const auditUseCases = createAuditUseCases(auditApiRepository);
+const dashboardUseCases = createDashboardUseCases(dashboardApiRepository);
 
 const LoginPage = lazy(() =>
   import("../pages/LoginPage").then((module) => ({
@@ -16,41 +37,62 @@ const ForgotPasswordPage = lazy(() =>
   })),
 );
 const ExecutiveDashboardPage = lazy(() =>
-  import("../pages/ExecutiveDashboardPage").then((module) => ({
-    default: module.ExecutiveDashboardPage,
-  })),
+  import("../features/dashboard/presentation/pages/ExecutiveDashboardPage").then(
+    (module) => ({
+      default: module.ExecutiveDashboardPage,
+    }),
+  ),
 );
 const SchoolListPage = lazy(() =>
-  import("../pages/SchoolListPage").then((module) => ({
-    default: module.SchoolListPage,
-  })),
+  import("../features/schools/presentation/pages/SchoolListPage").then(
+    (module) => ({
+      default: module.SchoolListPage,
+    }),
+  ),
 );
-const SchoolSettingsPage = lazy(() =>
-  import("../pages/SchoolSettingsPage").then((module) => ({
-    default: module.SchoolSettingsPage,
-  })),
+const SettingsPage = lazy(() =>
+  import("../features/settings/presentation/pages/SettingsPage").then(
+    (module) => ({
+      default: module.SettingsPage,
+    }),
+  ),
 );
+
 const RolePermissionMatrixPage = lazy(() =>
-  import("../pages/RolePermissionMatrixPage").then((module) => ({
-    default: module.RolePermissionMatrixPage,
-  })),
+  import("../features/roles-permissions/presentation/pages/RolePermissionMatrixPage").then(
+    (module) => ({
+      default: module.RolePermissionMatrixPage,
+    }),
+  ),
 );
 const UserManagementPage = lazy(() =>
-  import("../pages/UserManagementPage").then((module) => ({
-    default: module.UserManagementPage,
-  })),
+  import("../features/users/presentation/pages/UserManagementPage").then(
+    (module) => ({
+      default: module.UserManagementPage,
+    }),
+  ),
 );
 const AuditLogViewerPage = lazy(() =>
-  import("../pages/AuditLogViewerPage").then((module) => ({
-    default: module.AuditLogViewerPage,
-  })),
+  import("../features/audit/presentation/pages/AuditLogViewerPage").then(
+    (module) => ({
+      default: module.AuditLogViewerPage,
+    }),
+  ),
 );
 
 function RequireAuth() {
-  return getSession() ? <Outlet /> : <Navigate to={ROUTES.login} replace />;
+  return authSessionStorage.get() ? (
+    <Outlet />
+  ) : (
+    <Navigate to={ROUTES.login} replace />
+  );
 }
 function PublicOnly({ children }: { children: ReactNode }) {
-  return getSession() ? <Navigate to={ROUTES.dashboard} replace /> : children;
+  return authSessionStorage.get() ? (
+    <Navigate to={ROUTES.dashboard} replace />
+  ) : (
+    children
+  );
 }
 function RequirePermission({
   permission,
@@ -59,7 +101,7 @@ function RequirePermission({
   permission: string;
   children: ReactNode;
 }) {
-  return hasPermission(permission) ? (
+  return hasPermission(authSessionStorage.get(), permission) ? (
     children
   ) : (
     <section className="forbidden">
@@ -69,6 +111,39 @@ function RequirePermission({
     </section>
   );
 }
+function SchoolsRoute() {
+  const canCreate =
+    authSessionStorage.get()?.user.roles.includes("SUPER_ADMIN") ?? false;
+  return lazyPage(
+    <SchoolListPage canCreate={canCreate} useCases={schoolUseCases} />,
+  );
+}
+function SettingsRoute() {
+  const canEdit = hasPermission(
+    authSessionStorage.get(),
+    "settings.write",
+  );
+  return lazyPage(
+    <SettingsPage canEdit={canEdit} useCases={settingsUseCases} />,
+  );
+}
+function RolesPermissionsRoute() {
+  return lazyPage(
+    <RolePermissionMatrixPage useCases={rolesPermissionsUseCases} />,
+  );
+}
+function UsersRoute() {
+  return lazyPage(<UserManagementPage useCases={userUseCases} />);
+}
+function AuditRoute() {
+  return lazyPage(<AuditLogViewerPage useCases={auditUseCases} />);
+}
+function DashboardRoute() {
+  return lazyPage(
+    <ExecutiveDashboardPage useCases={dashboardUseCases} />,
+  );
+}
+
 const lazyPage = (page: ReactNode) => (
   <Suspense
     fallback={
@@ -100,7 +175,7 @@ export const router = createBrowserRouter([
             index: true,
             element: (
               <RequirePermission permission="dashboard.read">
-                {lazyPage(<ExecutiveDashboardPage />)}
+                <DashboardRoute />
               </RequirePermission>
             ),
           },
@@ -108,7 +183,7 @@ export const router = createBrowserRouter([
             path: "schools",
             element: (
               <RequirePermission permission="schools.read">
-                {lazyPage(<SchoolListPage />)}
+                <SchoolsRoute />
               </RequirePermission>
             ),
           },
@@ -116,7 +191,7 @@ export const router = createBrowserRouter([
             path: "settings",
             element: (
               <RequirePermission permission="settings.read">
-                {lazyPage(<SchoolSettingsPage />)}
+                <SettingsRoute />
               </RequirePermission>
             ),
           },
@@ -124,7 +199,7 @@ export const router = createBrowserRouter([
             path: "roles",
             element: (
               <RequirePermission permission="roles.read">
-                {lazyPage(<RolePermissionMatrixPage />)}
+                <RolesPermissionsRoute />
               </RequirePermission>
             ),
           },
@@ -132,7 +207,7 @@ export const router = createBrowserRouter([
             path: "users",
             element: (
               <RequirePermission permission="users.read">
-                {lazyPage(<UserManagementPage />)}
+                <UsersRoute />
               </RequirePermission>
             ),
           },
@@ -140,7 +215,7 @@ export const router = createBrowserRouter([
             path: "audit",
             element: (
               <RequirePermission permission="audit.read">
-                {lazyPage(<AuditLogViewerPage />)}
+                <AuditRoute />
               </RequirePermission>
             ),
           },

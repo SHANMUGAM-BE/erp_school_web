@@ -14,7 +14,8 @@ import {
   X,
 } from "lucide-react";
 import { authService } from "../services/auth.service";
-import { getSession, hasPermission } from "../shared/session";
+import { hasPermission } from "../features/auth/domain/permissions";
+import { authSessionStorage } from "../features/auth/infrastructure/sessionStorage";
 import { ROUTES } from "../shared/constants";
 
 const links = [
@@ -59,12 +60,24 @@ const links = [
 export function AppShell() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const navigate = useNavigate();
-  const session = getSession();
+  const session = authSessionStorage.get();
   const displayName =
     session?.user.roles[0]?.replaceAll("_", " ") ?? "School team";
-  const visibleLinks = links.filter((link) => hasPermission(link.permission));
+  const visibleLinks = links.filter((link) =>
+    hasPermission(session, link.permission),
+  );
   const logout = async () => {
-    await authService.logout();
+    try {
+      await authService.logout();
+    } catch {
+      navigate(ROUTES.login, {
+        state: {
+          authMessage:
+            "Sign-out request failed. Your local session has been cleared.",
+        },
+      });
+      return;
+    }
     navigate(ROUTES.login);
   };
 

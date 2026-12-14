@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { ArrowRight, Eye, EyeOff, KeyRound, LockKeyhole } from "lucide-react";
@@ -9,7 +9,19 @@ import { ROUTES } from "../shared/constants";
 
 export function LoginPage() {
   const [visible, setVisible] = useState(false);
-  const [serverError, setServerError] = useState("");
+  const location = useLocation();
+  const [serverError, setServerError] = useState(() => {
+    const state: unknown = location.state;
+    if (
+      typeof state === "object" &&
+      state !== null &&
+      "authMessage" in state &&
+      typeof state.authMessage === "string"
+    ) {
+      return state.authMessage;
+    }
+    return "";
+  });
   const navigate = useNavigate();
   const {
     register,

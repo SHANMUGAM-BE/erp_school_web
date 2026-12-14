@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { hasPermission } from "../shared/session";
+import { hasPermission } from "../features/auth/domain/permissions";
+import { authSessionStorage } from "../features/auth/infrastructure/sessionStorage";
 
 export function PageHeader({
   eyebrow,
@@ -112,5 +113,7 @@ export function PermissionGate({
   children: ReactNode;
   fallback?: ReactNode;
 }) {
-  return hasPermission(permission) ? children : fallback;
+  return hasPermission(authSessionStorage.get(), permission)
+    ? children
+    : fallback;
 }
