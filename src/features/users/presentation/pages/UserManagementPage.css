@@ -1,0 +1,16 @@
+.user-table-mark {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: var(--radius-medium);
+  background: var(--status-information-soft);
+  color: var(--status-information);
+}
+.type-label {
+  color: var(--text-secondary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}

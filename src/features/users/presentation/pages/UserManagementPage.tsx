@@ -23,6 +23,7 @@ import {
   StatusPill,
 } from "../../../../components/ui";
 import { Drawer } from "../../../../components/Drawer";
+import "./UserManagementPage.css";
 
 export function UserManagementPage({
   useCases,

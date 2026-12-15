@@ -19,6 +19,7 @@ import {
   StatusPill,
 } from "../../../../components/ui";
 import { Drawer } from "../../../../components/Drawer";
+import "./SchoolListPage.css";
 
 export function SchoolListPage({
   canCreate,

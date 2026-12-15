@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { ArrowLeft, KeyRound } from "lucide-react";
 import { ROUTES } from "../shared/constants";
+import "./auth.css";
 
 export function ForgotPasswordPage() {
   return (

@@ -10,6 +10,7 @@ import {
   LoadingLine,
   PageHeader,
 } from "../../../../components/ui";
+import "./AuditLogViewerPage.css";
 
 export function AuditLogViewerPage({
   useCases,

@@ -5,6 +5,7 @@ import type { SettingsUseCases } from "../../application/use-cases/settingsUseCa
 import { useSettings, useUpdateSettings } from "../hooks/useSettings";
 import { createNewSettingDraft } from "../settingsDefaults";
 import { InlineError, LoadingLine, PageHeader } from "../../../../components/ui";
+import "./SettingsPage.css";
 
 export function SettingsPage({
   canEdit,
@@ -14,12 +15,13 @@ export function SettingsPage({
   useCases: SettingsUseCases;
 }) {
   const {
-    data = [],
+    data,
     isLoading,
     isError,
   } = useSettings(useCases);
   const [draft, setDraft] = useState<Setting[]>([]);
   useEffect(() => {
+    if (!data) return;
     setDraft(data.map((setting) => ({ ...setting })));
   }, [data]);
   const mutation = useUpdateSettings(useCases);
@@ -60,7 +62,7 @@ export function SettingsPage({
           ) : undefined
         }
       />
-      <section className="data-section settings-section">
+      <section className="data-section">
         <div className="toolbar">
           <div>
             <h2>Configuration values</h2>

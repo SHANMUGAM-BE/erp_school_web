@@ -11,6 +11,7 @@ import {
   PageHeader,
   StatusPill,
 } from "../../../../components/ui";
+import "./RolePermissionMatrixPage.css";
 
 function parsePermissions(json?: string): Permission[] {
   try {

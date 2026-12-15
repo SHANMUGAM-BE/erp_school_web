@@ -1,0 +1,218 @@
+.period-chip {
+  display: inline-flex;
+  height: 32px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-medium);
+  background: var(--surface-primary);
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 600;
+}
+.welcome-strip {
+  position: relative;
+  display: flex;
+  min-height: 158px;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  margin-bottom: 22px;
+  padding: 28px 34px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-extra-large);
+  background: linear-gradient(
+    110deg,
+    var(--brand-soft-background),
+    var(--surface-secondary)
+  );
+  box-shadow: var(--shadow-card);
+}
+.welcome-strip::after {
+  position: absolute;
+  top: -60px;
+  right: 18%;
+  width: 1px;
+  height: 280px;
+  background: var(--brand-violet);
+  content: "";
+  opacity: 0.24;
+  transform: rotate(38deg);
+}
+.welcome-strip > div:first-child {
+  position: relative;
+  z-index: 1;
+}
+.welcome-strip .eyebrow {
+  color: var(--border-focus);
+}
+.welcome-strip h2 {
+  color: var(--text-primary);
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-size: 25px;
+}
+.welcome-strip p:last-child {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.welcome-mark {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--text-secondary);
+}
+.welcome-mark span {
+  display: grid;
+  width: 47px;
+  height: 47px;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--brand-gradient);
+  color: var(--text-primary);
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-size: 15px;
+}
+.welcome-mark small {
+  font-size: 10px;
+  line-height: 1.55;
+}
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: 34px;
+}
+.metric {
+  min-width: 0;
+  padding: 19px 21px 18px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-large);
+  background: var(--surface-primary);
+  box-shadow: var(--shadow-subtle);
+}
+.metric-icon {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  margin-bottom: 15px;
+  border-radius: var(--radius-medium);
+}
+.metric-icon.pink {
+  background: var(--brand-soft-background);
+  color: var(--border-focus);
+}
+.metric-icon.violet {
+  background: var(--surface-hover);
+  color: var(--border-focus);
+}
+.metric-label {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+.metric > strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-primary);
+  font-family: "Manrope", sans-serif;
+  font-size: 25px;
+  line-height: 1.25;
+}
+.metric > small {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+.dashboard-lower {
+  padding: var(--space-5);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-large);
+  background: var(--surface-primary);
+  box-shadow: var(--shadow-subtle);
+}
+.overview-row {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  gap: 13px;
+  border-top: 1px solid var(--border-subtle);
+}
+.overview-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: var(--radius-medium);
+  background: var(--brand-soft-background);
+  color: var(--border-focus);
+}
+.overview-row > div:nth-child(2) {
+  flex: 1;
+}
+.overview-row b,
+.overview-row span {
+  display: block;
+}
+.overview-row b {
+  color: var(--text-primary);
+  font-size: 12px;
+}
+.overview-row span {
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+.overview-row .overview-state {
+  color: var(--status-success);
+  font-size: 10px;
+}
+
+@media (max-width: 1000px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metric {
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .welcome-strip {
+    min-height: 145px;
+    padding: 23px 20px;
+  }
+  .welcome-strip h2 {
+    max-width: 260px;
+    font-size: 21px;
+  }
+  .welcome-mark {
+    gap: 7px;
+  }
+  .welcome-mark span {
+    width: 38px;
+    height: 38px;
+  }
+  .welcome-mark small {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .period-chip,
+  .welcome-mark {
+    display: none;
+  }
+  .overview-row {
+    align-items: flex-start;
+    padding: 14px 0;
+  }
+  .overview-state {
+    display: none;
+  }
+}

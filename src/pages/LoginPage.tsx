@@ -6,6 +6,7 @@ import { ArrowRight, Eye, EyeOff, KeyRound, LockKeyhole } from "lucide-react";
 import { loginSchema, type LoginForm } from "../schemas/auth.schema";
 import { authService } from "../services/auth.service";
 import { ROUTES } from "../shared/constants";
+import "./auth.css";
 
 export function LoginPage() {
   const [visible, setVisible] = useState(false);

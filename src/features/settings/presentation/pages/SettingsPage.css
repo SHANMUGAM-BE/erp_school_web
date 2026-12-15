@@ -1,0 +1,59 @@
+.settings-list {
+  padding: 0 16px 13px;
+}
+.settings-head,
+.setting-row {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1.6fr 34px;
+  align-items: center;
+  gap: 10px;
+}
+.settings-head {
+  min-height: 37px;
+  border-bottom: 1px solid var(--border-default);
+  color: var(--text-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.setting-row {
+  min-height: 54px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.setting-row:last-child {
+  border-bottom: 0;
+}
+.setting-row input {
+  min-width: 0;
+  height: 33px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-medium);
+  outline: 0;
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  font-size: 10px;
+}
+.setting-row input:focus {
+  border-color: var(--border-focus);
+  background: var(--surface-primary);
+  box-shadow: var(--shadow-focus);
+}
+.setting-row input:disabled {
+  background: transparent;
+  color: var(--text-secondary);
+}
+.danger-icon {
+  color: var(--status-danger);
+}
+
+@media (max-width: 650px) {
+  .settings-list {
+    overflow-x: auto;
+  }
+  .settings-head,
+  .setting-row {
+    min-width: 520px;
+  }
+}

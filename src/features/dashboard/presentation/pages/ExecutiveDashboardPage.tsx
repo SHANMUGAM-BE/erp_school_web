@@ -8,6 +8,7 @@ import {
 import type { DashboardUseCases } from "../../application/use-cases/dashboardUseCases";
 import { useDashboardSummary } from "../hooks/useDashboardSummary";
 import { PageHeader, LoadingLine, InlineError } from "../../../../components/ui";
+import "./ExecutiveDashboardPage.css";
 
 export function ExecutiveDashboardPage({
   useCases,
@@ -27,28 +28,28 @@ export function ExecutiveDashboardPage({
       value: data?.totalUsers,
       note: "Across this school",
       icon: Users,
-      tone: "green",
+      tone: "pink",
     },
     {
       label: "Active accounts",
       value: data?.activeUsers,
       note: "Enabled for sign-in",
       icon: Activity,
-      tone: "blue",
+      tone: "violet",
     },
     {
       label: "Available roles",
       value: data?.availableRoles,
       note: "System and school roles",
       icon: ShieldCheck,
-      tone: "gold",
+      tone: "pink",
     },
     {
       label: "Audit events",
       value: data?.auditEventsLast30Days,
       note: "Last 30 days",
       icon: Building2,
-      tone: "coral",
+      tone: "violet",
     },
   ];
 

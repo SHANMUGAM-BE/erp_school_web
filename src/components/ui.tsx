@@ -1,6 +1,50 @@
-import type { ReactNode } from "react";
-import { hasPermission } from "../features/auth/domain/permissions";
-import { authSessionStorage } from "../features/auth/infrastructure/sessionStorage";
+import {
+  Children,
+  cloneElement,
+  isValidElement,
+  useId,
+  type AriaAttributes,
+  type ButtonHTMLAttributes,
+  type ReactNode,
+} from "react";
+
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "outline"
+  | "quiet"
+  | "ghost"
+  | "danger";
+
+export type ButtonSize = "small" | "medium" | "large";
+
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+}
+
+type FieldControlProps = AriaAttributes & { id?: string };
+
+export function Button({
+  variant = "primary",
+  size = "medium",
+  className,
+  ...props
+}: ButtonProps) {
+  return (
+    <button
+      className={[
+        "button",
+        `button-${variant}`,
+        `button-${size}`,
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+      {...props}
+    />
+  );
+}
 
 export function PageHeader({
   eyebrow,
@@ -37,7 +81,13 @@ export function DataTable<T extends { id?: string | number }>({
   rows: T[];
   empty?: string;
 }) {
-  if (!rows.length) return <div className="empty-state">{empty}</div>;
+  if (!rows.length) {
+    return (
+      <div className="empty-state" role="status">
+        {empty}
+      </div>
+    );
+  }
   return (
     <div className="table-wrap">
       <table>
@@ -70,31 +120,62 @@ export function Field({
   label,
   error,
   children,
+  id,
 }: {
   label: string;
   error?: string;
   children: ReactNode;
+  id?: string;
 }) {
+  const generatedId = useId();
+  let existingControlId: string | undefined;
+  Children.forEach(children, (child) => {
+    if (!existingControlId && isValidElement<FieldControlProps>(child)) {
+      existingControlId = child.props.id;
+    }
+  });
+  const controlId = id ?? existingControlId ?? generatedId;
+  const errorId = error ? `${controlId}-error` : undefined;
+  const controls = Children.map(children, (child) => {
+    if (!isValidElement<FieldControlProps>(child)) return child;
+    return cloneElement(child, {
+      id: id ?? child.props.id ?? controlId,
+      "aria-describedby": [
+        child.props["aria-describedby"],
+        errorId,
+      ]
+        .filter(Boolean)
+        .join(" ") || undefined,
+      "aria-invalid": error ? true : child.props["aria-invalid"],
+    });
+  });
+
   return (
-    <label className="field">
-      <span>{label}</span>
-      {children}
-      {error && <small className="field-error">{error}</small>}
-    </label>
+    <div className="field">
+      <label className="field-label" htmlFor={controlId}>
+        {label}
+      </label>
+      {controls}
+      {error && (
+        <small className="field-error" id={errorId}>
+          {error}
+        </small>
+      )}
+    </div>
   );
 }
 
 export function StatusPill({ active }: { active: boolean }) {
   return (
     <span className={`status-pill ${active ? "is-active" : "is-inactive"}`}>
-      <i />
+      <i aria-hidden="true" />
       {active ? "Active" : "Inactive"}
     </span>
   );
 }
 
 export function LoadingLine() {
-  return <div className="loading-line" aria-label="Loading" />;
+  return <div className="loading-line" role="status" aria-label="Loading" />;
 }
 export function InlineError({ message }: { message: string }) {
   return (
@@ -102,18 +183,4 @@ export function InlineError({ message }: { message: string }) {
       {message}
     </p>
   );
-}
-
-export function PermissionGate({
-  permission,
-  children,
-  fallback = null,
-}: {
-  permission: string;
-  children: ReactNode;
-  fallback?: ReactNode;
-}) {
-  return hasPermission(authSessionStorage.get(), permission)
-    ? children
-    : fallback;
 }

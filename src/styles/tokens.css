@@ -2,31 +2,113 @@
 
 :root {
   font-family: "DM Sans", "Segoe UI", sans-serif;
-  color: #1d302d;
-  background: #f2f5f2;
+  color: var(--text-primary);
+  background: var(--surface-app);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --ink: #1d302d;
-  --ink-soft: #475b57;
-  --muted: #788984;
-  --muted-light: #9daaa6;
-  --line: #e2e9e5;
-  --line-strong: #d3ded8;
-  --canvas: #f2f5f2;
-  --surface: #ffffff;
-  --surface-tint: #f8faf8;
+
+  /* Brand */
+  --brand-pink: #ff9ec4;
+  --brand-violet: #c6a8ff;
+  --brand-gradient: linear-gradient(
+    110deg,
+    var(--brand-pink),
+    var(--brand-violet)
+  );
+  --brand-soft-background: #fff2f7;
+  --brand-hover: #f48fb8;
+  --brand-active: #e97fab;
+  --brand-active-shadow: var(--shadow-pink-ambient);
+
+  /* Surfaces */
+  --surface-app: #faf8fc;
+  --surface-primary: #ffffff;
+  --surface-secondary: #fbf9fd;
+  --surface-elevated: #ffffff;
+  --surface-hover: #f5f0fa;
+  --surface-disabled: #f2eff5;
+
+  /* Text */
+  --text-primary: #34303d;
+  --text-secondary: #514b59;
+  --text-muted: #77717f;
+  --text-inverse: #ffffff;
+  --text-disabled: #a6a1aa;
+
+  /* Borders and focus */
+  --border-default: #e7e1ec;
+  --border-subtle: #f1edf4;
+  --border-strong: #d2cadb;
+  --border-focus: #7043b8;
+  --shadow-focus: 0 0 0 3px rgba(112, 67, 184, 0.2);
+  --focus-outline-width: 3px;
+  --focus-outline-offset: 3px;
+  --selection-background: rgba(198, 168, 255, 0.38);
+  --surface-scrim: rgba(52, 48, 61, 0.42);
+
+  /* Status colors remain distinct from the brand palette */
+  --status-success: #2b7566;
+  --status-success-soft: #e8f4ee;
+  --status-warning: #a56d24;
+  --status-warning-soft: #fbf2df;
+  --status-danger: #b94a43;
+  --status-danger-soft: #faece8;
+  --status-information: #477a90;
+  --status-information-soft: #eaf3f6;
+
+  /* Radius */
+  --radius-small: 5px;
+  --radius-medium: 8px;
+  --radius-large: 12px;
+  --radius-extra-large: 16px;
+  --radius-pill: 999px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Elevation */
+  --shadow-subtle: 0 1px 3px rgba(52, 48, 61, 0.06);
+  --shadow-card: 0 8px 24px rgba(52, 48, 61, 0.08);
+  --shadow-floating: 0 16px 40px rgba(52, 48, 61, 0.12);
+  --shadow-pink-ambient: 0 4px 14px rgba(255, 158, 196, 0.25);
+
+  /* Motion */
+  --motion-duration-fast: 150ms;
+  --motion-duration-normal: 250ms;
+  --motion-duration-slow: 350ms;
+  --motion-easing-standard: ease-out;
+
+  /* Legacy aliases retained while existing component styles are migrated */
+  --ink: var(--text-primary);
+  --ink-soft: var(--text-secondary);
+  --muted: var(--text-muted);
+  --muted-light: var(--text-disabled);
+  --line: var(--border-default);
+  --line-strong: var(--border-strong);
+  --canvas: var(--surface-app);
+  --surface: var(--surface-primary);
+  --surface-tint: var(--surface-secondary);
+
+  /* Existing component and status tokens intentionally remain compatible */
   --pine: #173f38;
   --pine-dark: #102f2a;
-  --green: #2b7566;
-  --green-pale: #e8f4ee;
-  --blue: #477a90;
-  --blue-pale: #eaf3f6;
-  --gold: #a56d24;
-  --gold-pale: #fbf2df;
+  --green: var(--status-success);
+  --green-pale: var(--status-success-soft);
+  --blue: var(--status-information);
+  --blue-pale: var(--status-information-soft);
+  --gold: var(--status-warning);
+  --gold-pale: var(--status-warning-soft);
   --coral: #c7614f;
-  --coral-pale: #faece8;
-  --danger: #b94a43;
+  --coral-pale: var(--status-danger-soft);
+  --danger: var(--status-danger);
   --shadow-soft: 0 10px 28px rgba(27, 55, 47, 0.07);
-  --radius-sm: 5px;
-  --radius-md: 8px;
+  --radius-sm: var(--radius-small);
+  --radius-md: var(--radius-medium);
 }
